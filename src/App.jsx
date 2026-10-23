@@ -4,6 +4,7 @@ import Hero from './components/Hero.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
 import Experience from './components/Experience.jsx'
+import About from './components/About.jsx'
 import SkillMarquee from './components/SkillMarquee.jsx'
 import Footer from './components/Footer.jsx'
 import CursorTrail from './components/CursorTrail.jsx'
@@ -55,6 +56,7 @@ export default function App() {
         <Projects />
         <Skills />
         <SkillMarquee />
+        <About />
       </main>
       <Footer />
       <CursorTrail />

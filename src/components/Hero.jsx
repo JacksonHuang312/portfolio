@@ -205,10 +205,10 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener"
               >
-                nanotechnology engineer
+                nanotechnology engineering student
               </a>{' '}
-              who builds hardware, machine learning, and web
-              tools that turn ideas into working prototypes.
+              who builds hardware projects and web apps
+              that turn my ideas into working prototypes.
             </p>
           </div>
 

@@ -5,6 +5,7 @@ const links = [
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
+  { label: 'About', href: '#about' },
 ]
 
 export default function Header({ isDark, onThemeChange }) {

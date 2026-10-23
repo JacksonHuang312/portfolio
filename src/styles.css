@@ -732,6 +732,117 @@ a {
   font-weight: 600;
 }
 
+/* About */
+.about-intro {
+  max-width: 68ch;
+  margin-top: 32px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+}
+
+.about-intro p + p {
+  margin-top: 14px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.about-card__body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+
+.about-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.about-steps li {
+  display: flex;
+  gap: 14px;
+}
+
+.about-steps__time {
+  min-width: 48px;
+  font-family: var(--font-display);
+  color: var(--terracotta-strong);
+}
+
+.workout {
+  margin-top: 24px;
+}
+
+.workout__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workout__day {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--sage-strong) 40%, transparent);
+  font-size: 13px;
+}
+
+.workout__day--rest {
+  opacity: 0.55;
+}
+
+.workout__name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sage-strong);
+}
+
+.workout__day strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.workout__detail {
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+@media (max-width: 1100px) {
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workout__days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+
+  .workout__days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Experience */
 .experience-list {
   display: flex;
