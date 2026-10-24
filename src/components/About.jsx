@@ -1,4 +1,4 @@
-import { aboutIntro, aboutTopics, workoutSplit } from '../data/about.js'
+import { aboutIntro, aboutTopics } from '../data/about.js'
 
 export default function About() {
   return (
@@ -22,31 +22,23 @@ export default function About() {
                   {topic.tags.map((tag) => <span className="tag-pill" key={tag}>{tag}</span>)}
                 </div>
               )}
-              {topic.steps && (
-                <ul className="about-steps">
-                  {topic.steps.map((step) => (
-                    <li key={step.time}>
-                      <span className="about-steps__time">{step.time}</span>
-                      <span>{step.text}</span>
-                    </li>
-                  ))}
+              {topic.items && (
+                <ul className="about-list">
+                  {topic.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
+              )}
+              {topic.spotify && (
+                <iframe
+                  className="about-spotify"
+                  title="Spotify playlist"
+                  src={topic.spotify.embed}
+                  height="152"
+                  loading="lazy"
+                  allow="encrypted-media; clipboard-write"
+                />
               )}
             </div>
           ))}
-        </div>
-
-        <div className="skill-group workout">
-          <h3>Workout split</h3>
-          <ul className="workout__days">
-            {workoutSplit.map(({ day, focus, detail }) => (
-              <li className={focus === 'Rest' ? 'workout__day workout__day--rest' : 'workout__day'} key={day}>
-                <span className="workout__name">{day}</span>
-                <strong>{focus}</strong>
-                <span className="workout__detail">{detail}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
