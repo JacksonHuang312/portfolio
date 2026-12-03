@@ -2,9 +2,9 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import Lattice from './Lattice.jsx'
-import { ArrowDownRight, ChevronDown, Discord, GitHub, LinkedIn, Mail } from './Icons.jsx'
+import { ArrowDownRight, ChevronDown, Discord, GitHub, LinkedIn, Mail, Monkeytype } from './Icons.jsx'
 import { roles } from '../data/roles.js'
-import { DISCORD_USERNAME, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/contact.js'
+import { DISCORD_USERNAME, EMAIL, GITHUB_URL, LINKEDIN_URL, MONKEYTYPE_URL } from '../data/contact.js'
 
 gsap.registerPlugin(useGSAP)
 
@@ -195,6 +195,9 @@ export default function Hero() {
                 <Mail />
               </a>
               <DiscordCopy />
+              <a href={MONKEYTYPE_URL} target="_blank" rel="noreferrer" aria-label="Monkeytype">
+                <Monkeytype />
+              </a>
             </div>
 
             <p className="hero__lede" data-reveal>
