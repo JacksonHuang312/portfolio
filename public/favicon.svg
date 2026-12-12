@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <style>
-    path { stroke: #111111; }
-    @media (prefers-color-scheme: dark) { path { stroke: #f7f7f5; } }
+    path { stroke: #03045e; }
+    @media (prefers-color-scheme: dark) { path { stroke: #caf0f8; } }
   </style>
   <path d="M8 6v6" />
   <path d="M16 6v5" />

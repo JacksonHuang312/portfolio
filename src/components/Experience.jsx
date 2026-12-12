@@ -1,4 +1,5 @@
 import { roles } from '../data/roles.js'
+import Frost, { frostProps } from './Frost.jsx'
 
 export default function Experience() {
   return (
@@ -10,7 +11,8 @@ export default function Experience() {
 
         <div className="experience-list">
           {roles.map((role) => (
-            <article className="experience-item" key={role.company}>
+            <article className="experience-item frosty" key={role.company} {...frostProps}>
+              <Frost />
               <p className="experience-item__year">{role.year}</p>
               <div className="experience-item__body">
                 <h3>{role.title}</h3>

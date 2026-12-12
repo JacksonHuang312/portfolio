@@ -8,8 +8,20 @@ import About from './components/About.jsx'
 import SkillMarquee from './components/SkillMarquee.jsx'
 import Footer from './components/Footer.jsx'
 import CursorTrail from './components/CursorTrail.jsx'
+import Blizzard from './components/Blizzard.jsx'
+import KonamiHint from './components/KonamiHint.jsx'
+import CaseStudy from './components/CaseStudy.jsx'
+import Intro from './components/Intro.jsx'
+import { projects } from './data/projects.js'
+
+// Case studies live at #/work/<slug>; everything else is the home page
+const projectFromHash = () => {
+  const match = window.location.hash.match(/^#\/work\/([\w-]+)/)
+  return match ? projects.find((p) => p.slug === match[1]) ?? null : null
+}
 
 export default function App() {
+  const [caseProject, setCaseProject] = useState(projectFromHash)
   const [isDark, setIsDark] = useState(() => localStorage.getItem('theme') === 'dark')
 
   const handleThemeChange = (nextIsDark) => {
@@ -24,6 +36,25 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('theme', isDark ? 'dark' : 'light')
   }, [isDark])
+
+  useEffect(() => {
+    let wasCase = Boolean(projectFromHash())
+    const onHash = () => {
+      const project = projectFromHash()
+      setCaseProject(project)
+      if (project) {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      } else {
+        // Coming back from a case study: land on the section the link names,
+        // or on the projects list
+        const id = window.location.hash.slice(1) || (wasCase ? 'projects' : '')
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }))
+      }
+      wasCase = Boolean(project)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
   // Scroll to in-page sections without putting the #hash in the URL
   useEffect(() => {
@@ -51,15 +82,24 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Header isDark={isDark} onThemeChange={handleThemeChange} />
       <main id="main">
-        <Hero />
-        <Experience />
-        <Projects />
-        <Skills />
-        <SkillMarquee />
-        <About />
+        {caseProject ? (
+          <CaseStudy project={caseProject} />
+        ) : (
+          <>
+            <Hero />
+            <Experience />
+            <Projects />
+            <Skills />
+            <SkillMarquee />
+            <About />
+            <KonamiHint />
+          </>
+        )}
       </main>
       <Footer />
       <CursorTrail />
+      <Blizzard />
+      <Intro />
     </div>
   )
 }

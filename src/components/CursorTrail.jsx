@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-// A faint trail of tiny dots and squares that hang where the cursor was and fade out.
+// A faint trail of tiny snow-like dots that hang where the cursor was and fade out.
 // Drawn on one full-screen canvas that ignores the mouse, and only on devices
 // with a real pointer when the visitor hasn't asked for reduced motion.
 const SPACING = 28 // px of cursor travel per particle
@@ -77,7 +77,7 @@ export default function CursorTrail() {
         vx: (Math.random() - 0.5) * 0.06,
         vy: (Math.random() - 0.5) * 0.06,
         size: 1.5 + Math.random() * 1.2,
-        square: Math.random() < 0.5,
+        square: false,
         color,
         alpha: color === colors[2] ? 0.2 : 0.4,
         born: performance.now(),

@@ -26,7 +26,7 @@ export default function Header({ isDark, onThemeChange }) {
         <ThemeToggle isDark={isDark} onChange={onThemeChange} />
         <a className="btn btn--primary" href="/cv.pdf" target="_blank" rel="noopener">
           <span className="btn__top-key" />
-          <span className="btn__text">Open Resume <ArrowRight /></span>
+          <span className="btn__text"><span><span className="btn__extra">Open </span>Resume</span> <ArrowRight /></span>
           <span className="btn__bottom-key-1" />
           <span className="btn__bottom-key-2" />
         </a>

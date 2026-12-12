@@ -1,47 +1,9 @@
 import { ArrowUpRight, GitHub } from './Icons.jsx'
-
-const projects = [
-  {
-    number: '01',
-    type: 'Hardware + energy',
-    title: 'Triboelectric Nanogenerator',
-    description: 'A MEMS-based triboelectric nanogenerator that harvests energy from airflow-induced motion at frequencies up to 10 Hz. It uses a contact-separation mechanism: two materials with opposite charge affinities repeatedly touch and pull apart, building up surface charge that drives current through an external load and generates peak voltages in the tens of volts. The aim is to turn everyday ambient airflow into usable power for small, self-powered sensors and electronics.',
-    tags: ['MEMS', 'Energy Harvesting', 'Triboelectric Effect', 'Microfabrication', 'Self-Powered Sensors', 'Oscilloscope Testing'],
-    graphic: 'tribo',
-  },
-  {
-    number: '02',
-    type: 'Full-stack web',
-    title: 'TalkRetro',
-    description: 'A real-time chat app with a custom Windows XP-themed UI — DMs and group chats with replies, reactions, live presence, and typing indicators for 50+ test users.',
-    tags: ['React', 'Socket.io', 'PostgreSQL'],
-    link: 'https://talkretro.vercel.app/',
-    image: '/projects/chatapp.png',
-    video: '/projects/talkretro-demo.mp4',
-  },
-  {
-    number: '03',
-    type: 'Full-stack web',
-    title: 'Materials Explorer',
-    description: 'Search, filter, and compare 150,000+ DFT-computed crystalline solids from the Materials Project API — free, open, no login required.',
-    tags: ['React', 'Materials Project API'],
-    link: 'https://materialsdatabase.vercel.app/',
-    image: '/projects/materials-db.png',
-    video: '/projects/materials-db.mp4',
-  },
-  {
-    number: '04',
-    type: 'Full-stack web',
-    title: 'Do You Even Log Bro?',
-    description: 'A free, Hevy-style workout tracker for the web. Log sets and reps, save routines, add custom exercises, and share workouts that friends can like and comment on. In-progress workouts survive refreshes, and saves queue offline when the gym has no signal.',
-    tags: ['Next.js', 'TypeScript', 'Firebase', 'Firestore', 'Tailwind CSS', 'PWA'],
-    link: 'https://doyouevenlogbro.vercel.app/',
-    video: '/projects/logbro-demo.mp4',
-  },
-]
+import Frost, { frostProps } from './Frost.jsx'
+import { projects } from '../data/projects.js'
 
 // Wind spinning a fan that's wired to a load.
-function TriboGraphic() {
+export function TriboGraphic() {
   const blade = 'M170 88C150 78 148 50 164 38C180 50 182 74 170 88Z'
   return (
     <svg className="tribo-graphic" viewBox="0 0 320 200" role="img" aria-label="Wind blowing onto a fan that generates electricity">
@@ -79,9 +41,11 @@ export default function Projects() {
             const hasMedia = Boolean(project.image || project.video || project.graphic)
             return (
             <article
-              className={`project-card${hasMedia ? ' project-card--media' : ''}`}
+              className={`project-card frosty${hasMedia ? ' project-card--media' : ''}`}
               key={project.number}
+              {...frostProps}
             >
+              <Frost />
               {hasMedia && (
                 <div className="project-card__media">
                   {project.graphic === 'tribo' ? (
@@ -107,13 +71,17 @@ export default function Projects() {
               <div className="project-card__number">{project.number}</div>
               <div className="project-card__body">
                 <p className="project-card__type">{project.type}</p>
-                <h2>{project.title}</h2>
+                <h2>
+                  <a className="project-card__title-link" href={`#/work/${project.slug}`}>{project.title}</a>
+                </h2>
                 <p className="project-card__description">{project.description}</p>
                 <div className="project-card__tags">
                   {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
                 </div>
-                {(project.link || project.repo) && (
-                  <div className="project-card__links">
+                <div className="project-card__links">
+                  <a className="project-card__visit project-card__case" href={`#/work/${project.slug}`}>
+                    About <span aria-hidden="true">→</span>
+                  </a>
                     {project.link && (
                       <a className="project-card__visit" href={project.link} target="_blank" rel="noreferrer">
                         Visit project <ArrowUpRight />
@@ -124,8 +92,7 @@ export default function Projects() {
                         <GitHub /> View code
                       </a>
                     )}
-                  </div>
-                )}
+                </div>
               </div>
             </article>
             )

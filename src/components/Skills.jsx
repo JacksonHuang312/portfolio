@@ -1,3 +1,5 @@
+import Frost, { frostProps } from './Frost.jsx'
+
 const skillGroups = [
   {
     title: 'Languages',
@@ -33,7 +35,8 @@ export default function Skills() {
 
         <div className="skills-grid">
           {skillGroups.map((group) => (
-            <div className="skill-group" key={group.title}>
+            <div className="skill-group frosty" key={group.title} {...frostProps}>
+              <Frost />
               <h3>{group.title}</h3>
               <div className="tag-row">
                 {group.tags.map((tag) => <span className="tag-pill" key={tag}>{tag}</span>)}

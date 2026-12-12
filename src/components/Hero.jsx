@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { introPlaying } from './Intro.jsx'
 import Lattice from './Lattice.jsx'
 import { ArrowDownRight, ChevronDown, Discord, GitHub, LinkedIn, Mail, Monkeytype } from './Icons.jsx'
 import { roles } from '../data/roles.js'
@@ -103,6 +104,12 @@ export default function Hero() {
           .from(q('[data-reveal]'), { autoAlpha: 0, y: 14, duration: 0.7, stagger: 0.08 }, 0.85)
           .from(atoms, { scale: 0, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.12 }, 1.4)
 
+        // If the intro screen is up, hold the entrance until the frost melts away
+        if (introPlaying) {
+          tl.pause()
+          window.addEventListener('intro:reveal', () => tl.play(), { once: true })
+        }
+
         // A slow, quiet pulse on the atoms once everything has landed.
         gsap.to(atoms, {
           opacity: 0.35,
@@ -201,17 +208,18 @@ export default function Hero() {
             </div>
 
             <p className="hero__lede" data-reveal>
-              I&rsquo;m a{' '}
+              I&rsquo;m an{' '}
               <a
                 className="highlight highlight--2"
                 href="https://uwaterloo.ca/future-students/programs/nanotechnology-engineering"
                 target="_blank"
                 rel="noopener"
               >
-                nanotechnology engineering student
+                engineering student
               </a>{' '}
-              who builds hardware projects and web apps
-              that turn my ideas into working prototypes.
+              who builds full-stack apps end to end, from the first sketch
+              to deploy. Lately that looks like a fitness RPG that turns my
+              workouts into stats for my character.
             </p>
           </div>
 

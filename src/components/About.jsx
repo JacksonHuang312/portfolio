@@ -1,4 +1,5 @@
 import { aboutIntro, aboutTopics } from '../data/about.js'
+import Frost, { frostProps } from './Frost.jsx'
 
 export default function About() {
   return (
@@ -14,7 +15,8 @@ export default function About() {
 
         <div className="about-grid">
           {aboutTopics.map((topic) => (
-            <div className="skill-group" key={topic.title}>
+            <div className="skill-group frosty" key={topic.title} {...frostProps}>
+              <Frost />
               <h3>{topic.title}</h3>
               {topic.body && <p className="about-card__body">{topic.body}</p>}
               {topic.tags && (
