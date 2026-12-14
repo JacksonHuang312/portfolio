@@ -7,7 +7,7 @@ import Experience from './components/Experience.jsx'
 import About from './components/About.jsx'
 import SkillMarquee from './components/SkillMarquee.jsx'
 import Footer from './components/Footer.jsx'
-import CursorTrail from './components/CursorTrail.jsx'
+import IceCrystals from './components/IceCrystals.jsx'
 import Blizzard from './components/Blizzard.jsx'
 import KonamiHint from './components/KonamiHint.jsx'
 import CaseStudy from './components/CaseStudy.jsx'
@@ -79,6 +79,7 @@ export default function App() {
 
   return (
     <div className={isDark ? 'app app--dark' : 'app'}>
+      <IceCrystals isDark={isDark} />
       <a className="skip-link" href="#main">Skip to content</a>
       <Header isDark={isDark} onThemeChange={handleThemeChange} />
       <main id="main">
@@ -97,7 +98,6 @@ export default function App() {
         )}
       </main>
       <Footer />
-      <CursorTrail />
       <Blizzard />
       <Intro />
     </div>

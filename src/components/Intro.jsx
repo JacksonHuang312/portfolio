@@ -25,6 +25,11 @@ const decide = () => {
 let playing = decide()
 export const isIntroPlaying = () => playing
 
+// Stays true until the melt has fully finished and the screen is gone, for things
+// (like the ice background) that should only start once the intro is out of the way
+let onScreen = playing
+export const isIntroOnScreen = () => onScreen
+
 const NAME = 'Jackson Huang'
 
 export default function Intro() {
@@ -55,7 +60,11 @@ export default function Intro() {
     document.documentElement.style.overflow = ''
     playing = false
     window.dispatchEvent(new Event('intro:reveal'))
-    const timer = window.setTimeout(() => setStage('done'), MELT_MS)
+    const timer = window.setTimeout(() => {
+      onScreen = false
+      window.dispatchEvent(new Event('intro:done'))
+      setStage('done')
+    }, MELT_MS)
     return () => window.clearTimeout(timer)
   }, [stage])
 
