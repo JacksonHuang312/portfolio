@@ -19,13 +19,16 @@ const decide = () => {
   }
 }
 
-// Read once at load, so the hero can wait for the reveal before it animates in
-export const introPlaying = decide()
+// Decided once at load. It turns false as soon as the frost melts, so a hero that
+// mounts later (say, after coming back from a case study) animates in right away
+// instead of waiting for a reveal that already happened.
+let playing = decide()
+export const isIntroPlaying = () => playing
 
 const NAME = 'Jackson Huang'
 
 export default function Intro() {
-  const [stage, setStage] = useState(introPlaying ? 'show' : 'done')
+  const [stage, setStage] = useState(() => (playing ? 'show' : 'done'))
 
   useEffect(() => {
     if (stage !== 'show') return undefined
@@ -50,6 +53,7 @@ export default function Intro() {
   useEffect(() => {
     if (stage !== 'melt') return undefined
     document.documentElement.style.overflow = ''
+    playing = false
     window.dispatchEvent(new Event('intro:reveal'))
     const timer = window.setTimeout(() => setStage('done'), MELT_MS)
     return () => window.clearTimeout(timer)

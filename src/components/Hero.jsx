@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { introPlaying } from './Intro.jsx'
+import { isIntroPlaying } from './Intro.jsx'
 import Lattice from './Lattice.jsx'
 import { ArrowDownRight, ChevronDown, Discord, GitHub, LinkedIn, Mail, Monkeytype } from './Icons.jsx'
 import { roles } from '../data/roles.js'
@@ -96,6 +96,7 @@ export default function Hero() {
       // Without it, the page simply shows its final state.
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const atoms = q('.lattice__atom')
+        const cleanups = []
 
         // One orchestrated load sequence: bonds draw across, the headline rises,
         // the rest settles in, then the highlighted atoms pop.
@@ -105,9 +106,11 @@ export default function Hero() {
           .from(atoms, { scale: 0, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.12 }, 1.4)
 
         // If the intro screen is up, hold the entrance until the frost melts away
-        if (introPlaying) {
+        if (isIntroPlaying()) {
           tl.pause()
-          window.addEventListener('intro:reveal', () => tl.play(), { once: true })
+          const play = () => tl.play()
+          window.addEventListener('intro:reveal', play, { once: true })
+          cleanups.push(() => window.removeEventListener('intro:reveal', play))
         }
 
         // A slow, quiet pulse on the atoms once everything has landed.
@@ -174,11 +177,13 @@ export default function Hero() {
 
           card.addEventListener('pointermove', move)
           card.addEventListener('pointerleave', leave)
-          return () => {
+          cleanups.push(() => {
             card.removeEventListener('pointermove', move)
             card.removeEventListener('pointerleave', leave)
-          }
+          })
         }
+
+        return () => cleanups.forEach((fn) => fn())
       })
     },
     { scope: root },
