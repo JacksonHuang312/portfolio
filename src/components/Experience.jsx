@@ -1,6 +1,13 @@
 import { roles } from '../data/roles.js'
 import Frost, { frostProps } from './Frost.jsx'
 
+// Before a role's startDate (local time), show "Incoming" instead of the year.
+function roleYear(role) {
+  if (!role.startDate) return role.year
+  const [y, m, d] = role.startDate.split('-').map(Number)
+  return new Date() < new Date(y, m - 1, d) ? 'Incoming' : role.year
+}
+
 export default function Experience() {
   return (
     <section className="content-section" id="experience" aria-labelledby="experience-title">
@@ -13,7 +20,7 @@ export default function Experience() {
           {roles.map((role) => (
             <article className="experience-item frosty" key={role.company} {...frostProps}>
               <Frost />
-              <p className="experience-item__year">{role.year}</p>
+              <p className="experience-item__year">{roleYear(role)}</p>
               <div className="experience-item__body">
                 <h3>{role.title}</h3>
                 <p className="experience-item__company">
