@@ -6,6 +6,7 @@ const timeFormatter = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',
   minute: '2-digit',
   timeZone: 'America/Toronto',
+  timeZoneName: 'short',
 })
 
 function useLocalTime() {
@@ -29,7 +30,7 @@ export default function Footer() {
 
         <div className="site-footer__clock">
           <span className="site-footer__clock-dot" aria-hidden="true" />
-          {time} in Waterloo, ON
+          {time}
         </div>
 
         <div className="site-footer__links">
