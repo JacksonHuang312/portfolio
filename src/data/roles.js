@@ -1,5 +1,16 @@
 export const roles = [
   {
+    // Shows "Incoming" until the start date, then switches to the year automatically.
+    year: '2027',
+    startDate: '2027-01-11',
+    title: 'Lab Automation',
+    company: 'Thermo Fisher Scientific',
+    url: 'https://www.thermofisher.com/',
+    highlight: 2,
+    blurb: 'Lab automation co-op.',
+    logo: '/logos/thermo-fisher.png',
+  },
+  {
     year: '2026',
     title: 'Data Analyst',
     company: 'The Maverik',
